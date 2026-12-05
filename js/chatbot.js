@@ -284,15 +284,17 @@
     document.getElementById("lv-tab-ai").addEventListener("click", function () { switchTab("ai"); });
     document.getElementById("lv-ai-back").addEventListener("click", function () { switchTab("internal"); });
 
+    function escClose(e) {
+      if (e.key === "Escape") close();
+    }
     function close() {
       dropAiFrame();
       if (modal) { modal.remove(); modal = null; }
+      document.removeEventListener("keydown", escClose);
     }
     document.getElementById("lv-chat-close").addEventListener("click", close);
     modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
-    document.addEventListener("keydown", function escClose(e) {
-      if (e.key === "Escape") { close(); document.removeEventListener("keydown", escClose); }
-    });
+    document.addEventListener("keydown", escClose);
     chatInput.focus();
   }
 
